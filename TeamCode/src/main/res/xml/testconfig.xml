@@ -14,12 +14,26 @@
                 name="rightBack"
                 port="1" />
             <goBILDA5202SeriesMotor
-                name="nectarShooter"
+                name = "intakeMotor"
+                port="2" />
+            <goBILDA5202SeriesMotor
+                name= "launcherRight"
                 port="3" />
             <goBILDAPinpoint
                 name="odo"
                 port="2"
-                bus="0" />
+                bus="1" />
+            <Servo
+                name= "leverarm"
+                port= "0" />
+            <Servo
+                name= "FlowerLeft"
+                port= "1" />
+            <Servo
+                name= "pollengate"
+                port= "2" />
+
+
         </LynxModule>
         <LynxModule
             name="Control Hub"
@@ -30,6 +44,13 @@
             <goBILDA5202SeriesMotor
                 name="leftFront"
                 port="1" />
+            <Servo
+                name="flowerRight"
+                port="0" />
+            <ContinuousRotationServo
+            name="rampMotor"
+                port="1" />
+
             <LynxEmbeddedIMU
                 name="imu"
                 port="0"
