@@ -4,6 +4,8 @@
         name="Control Hub Portal"
         serialNumber="(embedded)"
         parentModuleAddress="173">
+        <EthernetDevice name="limelight"
+            serialNumber="172.29.0.1" />
         <LynxModule
             name="Expansion Hub 2"
             port="2">
@@ -38,6 +40,8 @@
         <LynxModule
             name="Control Hub"
             port="173">
+            <RevBlinkinLedDriver name="blinkin"
+                port="0" />
             <goBILDA5202SeriesMotor
                 name="leftBack"
                 port="0" />
