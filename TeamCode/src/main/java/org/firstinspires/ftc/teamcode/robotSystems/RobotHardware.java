@@ -69,7 +69,7 @@ public class RobotHardware {
 
 
 
-       // camera = hwMap.get(Limelight3A.class, "limelight");
+        camera = hwMap.get(Limelight3A.class, "limelight");
 
         //blinkin = hwMap.get(RevBlinkinLedDriver.class, "blinkin");
          intake = hwMap.get(DcMotor.class, "intakeMotor");

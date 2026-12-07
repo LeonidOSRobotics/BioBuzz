@@ -1,7 +1,10 @@
 package org.firstinspires.ftc.teamcode;
 
+import com.qualcomm.hardware.limelightvision.LLResultTypes;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+
+import java.util.List;
 
 @TeleOp(name = "Drive", group = "TeleOp")
 public class DriveTeleOp extends LinearOpMode {
@@ -29,7 +32,7 @@ public class DriveTeleOp extends LinearOpMode {
 
             }
 
-
+            }
             if (gamepad1.a) {
                 robot.shooter.setVelocity(2850);
             } else if (gamepad1.b) {
@@ -56,8 +59,3 @@ public class DriveTeleOp extends LinearOpMode {
         }
 
     }
-
-
-
-
-}

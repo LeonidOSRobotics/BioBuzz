@@ -1,9 +1,31 @@
 package org.firstinspires.ftc.teamcode.robotSystems;
+import com.qualcomm.hardware.limelightvision.LLResult;
+import com.qualcomm.hardware.limelightvision.LLResultTypes;
 import com.qualcomm.hardware.rev.RevBlinkinLedDriver;
+import com.qualcomm.hardware.limelightvision.LLResult;
+import com.qualcomm.hardware.limelightvision.LLResultTypes;
+import com.qualcomm.hardware.rev.RevBlinkinLedDriver;
+import java.util.List;
 
 
 public class LEDSubsystem {
-/*
+    public RevBlinkinLedDriver.BlinkinPattern getAprilTagPattern(LLResult result) {
+        boolean sawTag = false;
+
+        if (result != null && result.isValid()) {
+            List<LLResultTypes.FiducialResult> fiducials = result.getFiducialResults();
+            sawTag = fiducials != null && !fiducials.isEmpty();
+        }
+
+        return sawTag
+                ? RevBlinkinLedDriver.BlinkinPattern.GREEN
+                : RevBlinkinLedDriver.BlinkinPattern.BLACK;
+    }
+
+    /*
+
+
+
     private final RevBlinkinLedDriver blinkinLedDriver;
 
     public LEDSubsystem(RobotHardware hardware) {
