@@ -50,7 +50,7 @@ public class DriveSubsystem {
             dampening = .8;
         }
         //Reduce turning power for control
-        rotate *= .6;
+        rotate *= .8;
 
         //Calculating the power for the wheels
         double frontLeftPower = (y + x + rotate) * dampening;

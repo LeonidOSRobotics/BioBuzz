@@ -29,10 +29,10 @@
                 name= "leverarm"
                 port= "0" />
             <Servo
-                name= "FlowerLeft"
+                name= "flowerLeft"
                 port= "1" />
             <Servo
-                name= "pollengate"
+                name= "pollenGate"
                 port= "2" />
 
 

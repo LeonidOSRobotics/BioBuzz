@@ -5,7 +5,6 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import java.util.List;
-
 @TeleOp(name = "Drive", group = "TeleOp")
 public class DriveTeleOp extends LinearOpMode {
     Robot robot = new Robot();
@@ -15,7 +14,6 @@ public class DriveTeleOp extends LinearOpMode {
         robot.initRobot(hardwareMap);
         waitForStart();
         while (opModeIsActive()) {
-
 
             //Driving Code
             double rotate = gamepad1.left_trigger - gamepad1.right_trigger;

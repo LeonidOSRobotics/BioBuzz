@@ -8,7 +8,7 @@ import com.qualcomm.hardware.rev.RevBlinkinLedDriver;
 import java.util.List;
 
 
-public class LEDSubsystem {
+public class LEDSubsystem {/*
     public RevBlinkinLedDriver.BlinkinPattern getAprilTagPattern(LLResult result) {
         boolean sawTag = false;
 

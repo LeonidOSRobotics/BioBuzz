@@ -13,7 +13,7 @@ import com.qualcomm.hardware.limelightvision.LLResultTypes;
  */
 
 public class VisionSubsystem {
-
+/*
     RobotHardware hardware;
     LLResult result;
     private static final double M_TO_IN = 39.3701;
@@ -46,7 +46,7 @@ public class VisionSubsystem {
      * @Precondition: An AprilTag is visible
      * @return The alignment of the robot {distance, strafe, heading}
      */
-    public double[] getAlignmentError(){
+    /*public double[] getAlignmentError(){
 
         getLatestTag();
         LLResultTypes.FiducialResult tag = result.getFiducialResults().get(0);
@@ -61,6 +61,6 @@ public class VisionSubsystem {
 
     }
 
-
+*/
 
 }
