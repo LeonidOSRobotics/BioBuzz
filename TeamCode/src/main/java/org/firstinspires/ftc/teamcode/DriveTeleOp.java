@@ -30,7 +30,7 @@ public class DriveTeleOp extends LinearOpMode {
 
             }
 
-            }
+
             if (gamepad1.a) {
                 robot.shooter.setVelocity(2850);
             } else if (gamepad1.b) {
@@ -44,7 +44,7 @@ public class DriveTeleOp extends LinearOpMode {
 
             if (gamepad1.dpad_up) {
                 robot.shooter.pollenGateOpen();
-            } else if (gamepad1.dpad_down) {
+           } else if (gamepad1.dpad_down) {
                 robot.shooter.pollenGateClose();
             }
 
@@ -57,3 +57,4 @@ public class DriveTeleOp extends LinearOpMode {
         }
 
     }
+}

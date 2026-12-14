@@ -26,7 +26,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 public class RobotHardware {
     private IMU imu = null;
     HardwareMap hwMap = null; //TODO Can we get rid of this variable, is it used outside the the constructor?
-    //private Limelight3A camera = null;
+    private Limelight3A camera = null;
     private DcMotor leftFront = null;
     private DcMotor rightFront = null;
     private DcMotor leftBack = null;
@@ -69,7 +69,7 @@ public class RobotHardware {
 
 
 
-        //camera = hwMap.get(Limelight3A.class, "limelight");
+        camera = hwMap.get(Limelight3A.class, "limelight");
 
         //blinkin = hwMap.get(RevBlinkinLedDriver.class, "blinkin");
          intake = hwMap.get(DcMotor.class, "intakeMotor");
@@ -90,7 +90,7 @@ public class RobotHardware {
         launcherRight.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
 
-        intake.setDirection(DcMotorSimple.Direction.FORWARD);
+        intake.setDirection(DcMotorSimple.Direction.REVERSE );
 
 
     }
