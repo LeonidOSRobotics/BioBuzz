@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode;
 
+import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.LLResultTypes;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
@@ -19,13 +20,18 @@ public class DriveTeleOp extends LinearOpMode {
             double rotate = gamepad1.left_trigger - gamepad1.right_trigger;
             robot.driveTrain.fieldOrientedDrive(-gamepad1.left_stick_y, gamepad1.left_stick_x, -rotate);
 
+            // AprilTag LED feedback
+            //*LLResult result = robot.Limelight3A.getLatestResult();
+            // robot.LEDSubsystem.setPattern(robot.LEDSubsystem.getAprilTagPattern(result));
+
+            
             //Resetting the robot's orientation
             // if(gamepad1.start){
             //  robot.imu.resetYaw();
             // }
-            if (gamepad2.dpad_up) {
+            if (gamepad2.y) {
                 robot.intake.powerOnRamp();
-            } else if (gamepad2.dpad_down) {
+            } else if (gamepad2.x) {
                 robot.intake.powerOffRamp();
 
             }
@@ -42,9 +48,9 @@ public class DriveTeleOp extends LinearOpMode {
                 robot.intake.powerOff();
             }
 
-            if (gamepad1.dpad_up) {
+            if (gamepad2.dpad_up) {
                 robot.shooter.pollenGateOpen();
-           } else if (gamepad1.dpad_down) {
+           } else if (gamepad2.dpad_down) {
                 robot.shooter.pollenGateClose();
             }
 

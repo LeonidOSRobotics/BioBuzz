@@ -8,22 +8,34 @@ import com.qualcomm.hardware.rev.RevBlinkinLedDriver;
 import java.util.List;
 
 
-public class LEDSubsystem {/*
+public class LEDSubsystem {
     public RevBlinkinLedDriver.BlinkinPattern getAprilTagPattern(LLResult result) {
         boolean sawTag = false;
 
         if (result != null && result.isValid()) {
             List<LLResultTypes.FiducialResult> fiducials = result.getFiducialResults();
             sawTag = fiducials != null && !fiducials.isEmpty();
+            for (LLResultTypes.FiducialResult tag : fiducials) {
+                int id = tag.getFiducialId();
+                if (id == 20 || id == 21 || id == 22 || id == 23) {
+                    sawTag = true;
+                    break;
+                }
+            }
         }
+
 
         return sawTag
                 ? RevBlinkinLedDriver.BlinkinPattern.GREEN
                 : RevBlinkinLedDriver.BlinkinPattern.BLACK;
     }
 
-    /*
 
+    public void setPattern(RevBlinkinLedDriver.BlinkinPattern pattern) {
+        if (blinkinLedDriver != null && pattern != null) {
+            blinkinLedDriver.setPattern(pattern);
+        }
+    }
 
 
     private final RevBlinkinLedDriver blinkinLedDriver;
@@ -57,5 +69,5 @@ public class LEDSubsystem {/*
         if (blinkinLedDriver != null) {
             blinkinLedDriver.setPattern(RevBlinkinLedDriver.BlinkinPattern.RAINBOW_OCEAN_PALETTE);
         }
-    }*/
+    }
 }
