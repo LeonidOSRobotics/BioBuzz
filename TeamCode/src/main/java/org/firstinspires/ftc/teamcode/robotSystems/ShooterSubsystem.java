@@ -34,14 +34,17 @@ public class ShooterSubsystem {
 
     }
 
-    public void pollenGateOpen() {
-        hardware.getPollenGate().setPosition(1);
-    }
 
-    public void pollenGateClose() {
-        hardware.getPollenGate().setPosition(.45);
-    }
 
+    public void pollenGateOpenAndClose(int counter) {
+         if(counter > 10){
+            hardware.getPollenGate().setPosition(0.45);
+
+        }else{
+             hardware.getPollenGate().setPosition(1);
+         }
+
+    }
 
     public void flowerUp() {
         hardware.getFlowerLeft().setPosition(.7);

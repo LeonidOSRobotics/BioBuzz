@@ -9,6 +9,7 @@ import java.util.List;
 @TeleOp(name = "Drive", group = "TeleOp")
 public class DriveTeleOp extends LinearOpMode {
     Robot robot = new Robot();
+    int launcherCounter = 10;
 
     @Override
     public void runOpMode() throws InterruptedException {
@@ -24,7 +25,7 @@ public class DriveTeleOp extends LinearOpMode {
             //*LLResult result = robot.Limelight3A.getLatestResult();
             // robot.LEDSubsystem.setPattern(robot.LEDSubsystem.getAprilTagPattern(result));
 
-            
+
             //Resetting the robot's orientation
             // if(gamepad1.start){
             //  robot.imu.resetYaw();
@@ -49,11 +50,11 @@ public class DriveTeleOp extends LinearOpMode {
             }
 
             if (gamepad2.dpad_up) {
-                robot.shooter.pollenGateOpen();
-           } else if (gamepad2.dpad_down) {
-                robot.shooter.pollenGateClose();
-            }
+                launcherCounter = 0;
 
+            }
+            robot.shooter.pollenGateOpenAndClose(launcherCounter);
+            launcherCounter++;
 
             if (gamepad2.left_bumper) {
                 robot.shooter.flowerUp();
