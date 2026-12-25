@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.robotSystems;
 
 
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 
 public class ShooterSubsystem {
     RobotHardware hardware;
@@ -10,17 +11,17 @@ public class ShooterSubsystem {
     }
 
 
-    public void setVelocity(double velocity) {
+    public void setVelocity(double velocity, DcMotorEx launcher) {
         // Converting the RPM velocity to ticks per second
         velocity = (velocity * 28.0) / 60;
-        hardware.getLauncherRight().setVelocity(velocity);// Go to RobotHardware REVERSE if it spins the wrong way
+        launcher.setVelocity(velocity);// Go to RobotHardware REVERSE if it spins the wrong way
 
     }
 
-    public boolean isUpToSpeed(double target) {
+    public boolean isUpToSpeed(double target, DcMotorEx launcher) {
         double threshold = 25; //Allows for the motor to be up to 50 rpm lower than needed
         target = ((target - threshold) * 28) / 60;
-        boolean NectarMotor = hardware.getLauncherRight().getVelocity() > target;
+        boolean NectarMotor = launcher.getVelocity() > target;
         return NectarMotor;
     }
 
@@ -36,12 +37,12 @@ public class ShooterSubsystem {
 
 
 
-    public void pollenGateOpenAndClose(int counter) {
+    public void openAndCloseRightGate(int counter) {
          if(counter > 10){
-            hardware.getPollenGate().setPosition(0.45);
+            hardware.getRightGate().setPosition(0.45);
 
         }else{
-             hardware.getPollenGate().setPosition(1);
+             hardware.getRightGate().setPosition(1);
          }
 
     }
@@ -59,9 +60,7 @@ public class ShooterSubsystem {
     public void setLeft(double pos) {
         hardware.getFlowerLeft().setPosition(pos);
     }
-
-
-public void setRight(double pos) {
+    public void setRight(double pos) {
     hardware.getFlowerRight().setPosition(pos);
 }
 }

@@ -1,11 +1,8 @@
 package org.firstinspires.ftc.teamcode;
 
-import com.qualcomm.hardware.limelightvision.LLResult;
-import com.qualcomm.hardware.limelightvision.LLResultTypes;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import java.util.List;
 @TeleOp(name = "Drive", group = "TeleOp")
 public class DriveTeleOp extends LinearOpMode {
     Robot robot = new Robot();
@@ -39,21 +36,21 @@ public class DriveTeleOp extends LinearOpMode {
 
 
             if (gamepad1.a) {
-                robot.shooter.setVelocity(2850);
+                robot.shooter.setVelocity(2850, robot.hardware.getLauncherRight());
             } else if (gamepad1.b) {
-                robot.shooter.setVelocity(0);
+                robot.shooter.setVelocity(0, robot.hardware.getLauncherRight());
             }
             if (gamepad2.a) {
-                robot.intake.powerOn();
+                robot.intake.powerOnIntake();
             } else if (gamepad2.b) {
-                robot.intake.powerOff();
+                robot.intake.powerOffIntake();
             }
 
             if (gamepad2.dpad_up) {
                 launcherCounter = 0;
 
             }
-            robot.shooter.pollenGateOpenAndClose(launcherCounter);
+            robot.shooter.openAndCloseRightGate(launcherCounter);
             launcherCounter++;
 
             if (gamepad2.left_bumper) {

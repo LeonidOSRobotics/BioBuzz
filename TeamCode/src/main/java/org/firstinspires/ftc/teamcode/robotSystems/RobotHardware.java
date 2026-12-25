@@ -24,22 +24,31 @@ import com.qualcomm.robotcore.hardware.Servo;
  */
 
 public class RobotHardware {
-    private IMU imu = null;
+
     HardwareMap hwMap = null; //TODO Can we get rid of this variable, is it used outside the the constructor?
-    private Limelight3A camera = null;
+
     private DcMotor leftFront = null;
     private DcMotor rightFront = null;
     private DcMotor leftBack = null;
     private DcMotor rightBack = null;
-    private RevBlinkinLedDriver blinkin = null;
+
     private DcMotorEx launcherRight = null;
+    private Servo rightGate = null;
 
-    private DcMotor intake = null;
-    private Servo pollengate = null;
-  private Servo flowerleft = null;
-    private Servo flowerright = null;
+    private DcMotorEx launcherLeft = null;
+    private Servo leftGate = null;
+
+    private Servo flowerLeft = null;
+    private Servo flowerRight = null;
+
     private CRServo ramp = null;
+    private DcMotor intake = null;
 
+    private IMU imu = null;
+
+    private Limelight3A camera = null;
+
+    private RevBlinkinLedDriver blinkin = null;
 
     public static final double M_TO_IN = 39.3701;
     public static final double DESIRED_DISTANCE_IN = 50.0;
@@ -48,32 +57,11 @@ public class RobotHardware {
 
     public void init(HardwareMap ahwMap) {
         hwMap = ahwMap;
-        imu = hwMap.get(IMU.class, "imu");
-        IMU.Parameters parameters = new IMU.Parameters(new RevHubOrientationOnRobot(
-                RevHubOrientationOnRobot.LogoFacingDirection.LEFT, RevHubOrientationOnRobot.UsbFacingDirection.UP));
-        imu.initialize(parameters);
+
         leftBack = hwMap.get(DcMotor.class, "leftBack");
         leftFront = hwMap.get(DcMotor.class, "leftFront");
         rightFront = hwMap.get(DcMotor.class, "rightFront");
         rightBack = hwMap.get(DcMotor.class, "rightBack");
-        launcherRight = hwMap.get(DcMotorEx.class, "launcherRight");//Robot's Right
-        launcherRight.setDirection(DcMotorSimple.Direction.FORWARD); // flip to REVERSE if it spins the wrong way
-        launcherRight.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        pollengate= hwMap.get(Servo.class, "pollenGate");
-        pollengate.setPosition(.45);
-        flowerleft = hwMap.get(Servo.class,"flowerLeft");
-        flowerright= hwMap.get(Servo.class,"flowerRight");
-        flowerleft.setPosition(.70);
-        flowerright.setPosition(.45);
-
-
-
-
-        camera = hwMap.get(Limelight3A.class, "limelight");
-
-        //blinkin = hwMap.get(RevBlinkinLedDriver.class, "blinkin");
-         intake = hwMap.get(DcMotor.class, "intakeMotor");
-        ramp = hwMap.get(CRServo.class, "rampMotor");
 
         leftBack.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         leftFront.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
@@ -84,13 +72,41 @@ public class RobotHardware {
         leftBack.setDirection(DcMotorSimple.Direction.REVERSE);
         rightFront.setDirection(DcMotorSimple.Direction.FORWARD);
         rightBack.setDirection(DcMotorSimple.Direction.FORWARD);
-        imu.resetYaw();
 
+        launcherRight = hwMap.get(DcMotorEx.class, "launcherRight");//Robot's Right
         launcherRight.setDirection(DcMotorSimple.Direction.FORWARD); // flip to REVERSE if it spins the wrong way
         launcherRight.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        rightGate = hwMap.get(Servo.class, "rightGate");
+        rightGate.setPosition(.45);
+
+        launcherLeft = hwMap.get(DcMotorEx.class, "launcherLeft");//Robot's Right
+        launcherLeft.setDirection(DcMotorSimple.Direction.FORWARD); // flip to REVERSE if it spins the wrong way
+        launcherLeft.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        leftGate = hwMap.get(Servo.class, "leftGate");
+        leftGate.setPosition(.45);
+
+        flowerLeft = hwMap.get(Servo.class,"flowerLeft");
+        flowerRight = hwMap.get(Servo.class,"flowerRight");
+        flowerLeft.setPosition(.70);
+        flowerRight.setPosition(.45);
+        
+        ramp = hwMap.get(CRServo.class, "rampMotor");
+        intake.setDirection(DcMotorSimple.Direction.REVERSE);
+
+        camera = hwMap.get(Limelight3A.class, "limelight");
+
+        blinkin = hwMap.get(RevBlinkinLedDriver.class, "blinkin");
+        intake = hwMap.get(DcMotor.class, "intakeMotor");
 
 
-        intake.setDirection(DcMotorSimple.Direction.REVERSE );
+
+        imu = hwMap.get(IMU.class, "imu");
+        IMU.Parameters parameters = new IMU.Parameters(new RevHubOrientationOnRobot(
+                RevHubOrientationOnRobot.LogoFacingDirection.LEFT, RevHubOrientationOnRobot.UsbFacingDirection.UP));
+        imu.initialize(parameters);
+        imu.resetYaw();
+
+
 
 
     }
@@ -149,16 +165,16 @@ public class RobotHardware {
     public DcMotor getIntake() {return intake;}
 
 
-   public Servo getPollenGate() {
-        return pollengate;
+   public Servo getRightGate() {
+        return rightGate;
     }
 
     public Servo getFlowerLeft(){
-        return flowerleft;
+        return flowerLeft;
     }
 
     public Servo getFlowerRight(){
-        return flowerright;
+        return flowerRight;
     }
     public CRServo getRamp() {return ramp;}
 }

@@ -25,11 +25,11 @@ public class ShooterVelocity extends LinearOpMode {
                 alreadyPressed = false;
             }
 
-            robot.shooter.setVelocity(vel);
+            robot.shooter.setVelocity(vel, robot.hardware.getLauncherRight());
             telemetry.addData("RPM: ", vel);
             telemetry.addData("Ticks Per Second:", (vel * 28.0) / 60);
             telemetry.addData("Button Pressed: ", alreadyPressed);
-            telemetry.addData("Up To Speed: ", robot.shooter.isUpToSpeed(vel));
+            telemetry.addData("Up To Speed: ", robot.shooter.isUpToSpeed(vel, robot.hardware.getLauncherRight()));
             telemetry.update();
 
         }

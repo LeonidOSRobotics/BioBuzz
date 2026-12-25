@@ -30,8 +30,11 @@
                 name= "flowerLeft"
                 port= "1" />
             <Servo
-                name= "pollenGate"
+                name= "rightGate"
                 port= "2" />
+            <Servo
+                name= "leftGate"
+                port= "3" />
 
         </LynxModule>
         <LynxModule
@@ -45,6 +48,9 @@
             <goBILDA5202SeriesMotor
                 name="leftFront"
                 port="1" />
+            <goBILDA5202SeriesMotor
+                name= "launcherLeft"
+                port="3" />
             <Servo
                 name="flowerRight"
                 port="0" />
