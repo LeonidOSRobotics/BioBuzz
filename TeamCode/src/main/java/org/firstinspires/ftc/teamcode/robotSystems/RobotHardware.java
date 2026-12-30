@@ -18,7 +18,6 @@ import com.qualcomm.robotcore.hardware.Servo;
  *      What components exist (motors, servos, sensors)
  *      What their names are in the configuration
  *      How to initialize them safely
- *
  * But it doesn’t know what to do with them.
  *
  */
@@ -95,23 +94,66 @@ public class RobotHardware {
         intake = hwMap.get(DcMotor.class, "intakeMotor");
         intake.setDirection(DcMotorSimple.Direction.REVERSE);
 
-        camera = hwMap.get(Limelight3A.class, "limelight");
-
-        blinkin = hwMap.get(RevBlinkinLedDriver.class, "blinkin");
-
-
-
-
         imu = hwMap.get(IMU.class, "imu");
         IMU.Parameters parameters = new IMU.Parameters(new RevHubOrientationOnRobot(
                 RevHubOrientationOnRobot.LogoFacingDirection.LEFT, RevHubOrientationOnRobot.UsbFacingDirection.UP));
         imu.initialize(parameters);
         imu.resetYaw();
 
+        camera = hwMap.get(Limelight3A.class, "limelight");
 
-
-
+        blinkin = hwMap.get(RevBlinkinLedDriver.class, "blinkin");
     }
+
+    //Getters for DriveSubsystem motors
+    public DcMotor getLeftFront() {
+        return leftFront;
+    }
+    public DcMotor getRightFront() {
+        return rightFront;
+    }
+    public DcMotor getLeftBack() {
+        return leftBack;
+    }
+    public DcMotor getRightBack() {
+        return rightBack;
+    }
+
+
+    public DcMotorEx getLauncherRight() { return launcherRight;}
+    public Servo getRightGate() {
+        return rightGate;
+    }
+
+    public DcMotorEx getLauncherLeft() { return launcherLeft;}
+    public Servo getLeftGate() {
+        return leftGate;
+    }
+
+    public Servo getFlowerLeft(){
+        return flowerLeft;
+    }
+    public Servo getFlowerRight(){
+        return flowerRight;
+    }
+
+    public CRServo getRamp() {return ramp;}
+
+    public DcMotor getIntake() {return intake;}
+
+    public IMU getImu() {
+        return imu;
+    }
+
+    //Getters for VisionSubsystem
+    public Limelight3A getCamera() {
+        return camera;
+    }
+
+    public RevBlinkinLedDriver getBlinkin() {
+        return blinkin;
+    }
+
 /*
     public void startCamera() {
         if (camera != null) {
@@ -125,60 +167,6 @@ public class RobotHardware {
             camera.stop();
         }
     }*/
-
-    //Getters for DriveSubsystem motors
-    public DcMotor getLeftFront() {
-        return leftFront;
-    }
-
-    public DcMotor getRightFront() {
-        return rightFront;
-    }
-
-    public DcMotor getLeftBack() {
-        return leftBack;
-    }
-
-    public DcMotor getRightBack() {
-        return rightBack;
-    }
-
-/*
-    //Getters for VisionSubsystem
-    public Limelight3A getCamera() {
-        return camera;
-    }
-
-   /* public RevBlinkinLedDriver getBlinkin() {
-        return blinkin;
-    }*/
-
-    public IMU getImu() {
-        return imu;
-    }
-
-    public DcMotorEx getLauncherRight() { return launcherRight;}
-
-    public RevBlinkinLedDriver getBlinkin() {
-        return blinkin;
-    }
-
-
-    public DcMotor getIntake() {return intake;}
-
-
-   public Servo getRightGate() {
-        return rightGate;
-    }
-
-    public Servo getFlowerLeft(){
-        return flowerLeft;
-    }
-
-    public Servo getFlowerRight(){
-        return flowerRight;
-    }
-    public CRServo getRamp() {return ramp;}
 }
 
 
