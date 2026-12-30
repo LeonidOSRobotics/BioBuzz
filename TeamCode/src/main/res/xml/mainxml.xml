@@ -19,10 +19,6 @@
             <goBILDA5202SeriesMotor
                 name= "launcherRight"
                 port="3" />
-            <goBILDAPinpoint
-                name="odo"
-                port="2"
-                bus="1" />
             <Servo
                 name= "leverarm"
                 port= "0" />
@@ -40,8 +36,6 @@
         <LynxModule
             name="Control Hub"
             port="173">
-            <RevBlinkinLedDriver name="blinkin"
-                port="0" />
             <goBILDA5202SeriesMotor
                 name="leftBack"
                 port="0" />
@@ -57,10 +51,18 @@
             <ContinuousRotationServo
             name="rampMotor"
                 port="1" />
+            <RevBlinkinLedDriver
+                name="blinkin"
+                port="4" />
+
             <ControlHubImuBHI260AP
                 name="imu"
                 port="0"
                 bus="0" />
+            <goBILDAPinpoint
+                name="pinpoint"
+                port="0"
+                bus="1" />
         </LynxModule>
     </LynxUsbDevice>
     <EthernetDevice

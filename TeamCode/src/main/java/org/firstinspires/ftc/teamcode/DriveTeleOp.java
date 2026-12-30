@@ -24,9 +24,9 @@ public class DriveTeleOp extends LinearOpMode {
 
 
             //Resetting the robot's orientation
-            // if(gamepad1.start){
-            //  robot.imu.resetYaw();
-            // }
+            if(gamepad1.start){
+                robot.imu.resetYaw();
+            }
             if (gamepad2.y) {
                 robot.intake.powerOnRamp();
             } else if (gamepad2.x) {

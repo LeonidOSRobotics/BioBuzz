@@ -91,12 +91,14 @@ public class RobotHardware {
         flowerRight.setPosition(.45);
         
         ramp = hwMap.get(CRServo.class, "rampMotor");
+
+        intake = hwMap.get(DcMotor.class, "intakeMotor");
         intake.setDirection(DcMotorSimple.Direction.REVERSE);
 
         camera = hwMap.get(Limelight3A.class, "limelight");
 
         blinkin = hwMap.get(RevBlinkinLedDriver.class, "blinkin");
-        intake = hwMap.get(DcMotor.class, "intakeMotor");
+
 
 
 
